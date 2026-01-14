@@ -16,7 +16,7 @@ const OurMenu = () => {
     useEffect(() => {
         const fetchMenu = async () => {
             try {
-                const res = await axios.get('http://localhost:4000/api/items');
+                const res = await axios.get('https://garnet-tsunamic-blotchily.ngrok-free.dev/api/items');
                 const byCategory = res.data.reduce((acc, item) => {
                     const cat = item.category || 'Uncategorized';
                     acc[cat] = acc[cat] || [];
@@ -37,7 +37,7 @@ const OurMenu = () => {
     const getQuantity = id => getCartEntry(id)?.quantity || 0;
 
     // ITEMS TO DISPLAY
-    const displayItems = (menuData[activeCategory] ?? [].slice(0, 12))
+    const displayItems = (menuData[activeCategory] ?? []).slice(0, 12)
 
     // RUPIAH
     const formatRupiah = value =>
